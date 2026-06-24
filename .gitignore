@@ -1,0 +1,15 @@
+*.pth
+*.pt
+*.onnx
+*.mp4
+*.avi
+*.npz
+*.zip
+*.joblib
+__pycache__/
+*.pyc
+img1/
+face_crops/
+seq_frames/
+thesis_frames/
+*.csv

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Trajectory Graph</title>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+
+<style>
+    body {
+        margin: 0;
+        background: #111;
+        overflow: hidden;
+        font-family: Arial;
+    }
+
+    svg {
+        width: 100vw;
+        height: 100vh;
+    }
+
+    .link {
+        stroke-width: 2px;
+        opacity: 0.7;
+    }
+
+    .node {
+        stroke: white;
+        stroke-width: 1px;
+    }
+
+    text {
+        fill: white;
+        font-size: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<svg></svg>
+
+<script>
+
+const svg = d3.select("svg");
+
+const width = window.innerWidth;
+const height = window.innerHeight;
+
+const color = d3.scaleOrdinal(d3.schemeCategory10);
+
+d3.json("graph.json").then(graph => {
+
+    const nodeMap = {};
+
+    graph.nodes.forEach(d => {
+        nodeMap[d.id] = d;
+    });
+
+    // DRAW LINKS
+
+    svg.selectAll(".link")
+        .data(graph.links)
+        .enter()
+        .append("line")
+        .attr("class", "link")
+        .attr("x1", d => nodeMap[d.source].x)
+        .attr("y1", d => nodeMap[d.source].y + 100)
+        .attr("x2", d => nodeMap[d.target].x)
+        .attr("y2", d => nodeMap[d.target].y + 100)
+        .attr("stroke", d => color(d.track_id));
+
+    // DRAW NODES
+
+    svg.selectAll(".node")
+        .data(graph.nodes)
+        .enter()
+        .append("circle")
+        .attr("class", "node")
+        .attr("cx", d => d.x)
+        .attr("cy", d => d.y + 100)
+        .attr("r", 4)
+        .attr("fill", d => color(d.track_id));
+
+    // OPTIONAL LABELS
+
+});
+
+</script>
+
+</body>
+</html>
